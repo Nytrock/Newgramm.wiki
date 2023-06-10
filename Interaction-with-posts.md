@@ -6,7 +6,7 @@
 
 ```shell
 {
-    "user_id": Айди пишущего пост пользователя,
+    "user_id": "Айди пишущего пост пользователя",
     "description": "Описание поста",
     "password": "Пароль от аккаунта пишущего пост пользователя", 
     "themes": "1,2,3,5,7"
@@ -23,7 +23,7 @@
 ```shell
     from requests import post
 
-    post("https://newgramm.pythonanywhere.com/api/posts", json={"user_id": 3,
+    post("https://newgramm.pythonanywhere.com/api/posts", json={"user_id": "3",
                                                                 "description": "Пост, сделанный через API",
                                                                 "password": qwerty,  
                                                                 "themes": "1"}).json()
