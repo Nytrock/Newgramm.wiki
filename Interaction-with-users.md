@@ -1,5 +1,5 @@
 # Взаимодействие с пользователями
-Через API можно создавать пользователя, удалять его, получать информацию о конкретном пользователе или всех сразу.
+Через API можно создавать пользователя, удалять его, получать информацию о конкретном пользователе или о всех сразу.
 
 ## Создание пользователя
 Чтобы создать нового пользователя, необходимо на адрес https://newgramm.pythonanywhere.com/api/users отправить json такого формата:
@@ -8,7 +8,7 @@
 {
     "name": "Имя пользователя",
     "description": "Описание аккаунта",
-    "age": 17, 
+    "age": Возраст пользователя, 
     "email": "Почта пользователя",
     "password": "Пароль от аккаунта", 
     "themes": "1,2,3,5,7"
@@ -24,18 +24,18 @@
 ```
 Пример создания пользователя:
 ```shell
-    from requests import get
+    from requests import post
 
     post("https://newgramm.pythonanywhere.com/api/users", json={"name": "DTEAA",
-                                                                      "description": "Один из создателей этого всего",
-                                                                      "age": 17, 
-                                                                      "email": "ya_hz@mail.ru",
-                                                                      "password": "yandex_lyceum", 
-                                                                      "themes": "1"}).json()
+                                                                "description": "Один из создателей этого всего",
+                                                                "age": 17, 
+                                                                "email": "ya_hz@mail.ru",
+                                                                "password": "yandex_lyceum", 
+                                                                "themes": "1"}).json()
 ```
 
 ## Удаление пользователя
-Чтобы удалить пользователя, нужно отправить запрос на удаление на адрес https://newgramm.pythonanywhere.com/api/users/id/password, где id - номер пользователя, passsword - пароль от аккаунта. Пример:
+Чтобы удалить пользователя, нужно отправить запрос на удаление на адрес https://newgramm.pythonanywhere.com/api/users/id/password, где id - айди пользователя, passsword - пароль от аккаунта. Пример:
 ```shell
     from requests import delete
 
@@ -84,7 +84,7 @@ subscriptions - список айди людей через запятую, на
 ```
 
 ## Получение информации о пользователе
-Чтобы получить информацию о конкретном пользователе, нужно сделать get запрос на адрес https://newgramm.pythonanywhere.com/api/users/id, где id - номер пользователя. В итоге будет получен такой json-файл:
+Чтобы получить информацию о конкретном пользователе, нужно сделать get запрос на адрес https://newgramm.pythonanywhere.com/api/users/id, где id - айди пользователя. В итоге будет получен такой json-файл:
 ```shell
 {
     "user":
